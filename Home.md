@@ -18,6 +18,7 @@ Will return an array with all persons who has at least one `cahoots` relation.
         "name_info": "http://de.wikipedia.org/wiki/Matthias_Na%C3%9F",
     },
     {
+        "id": "b8af43b6-5598-4c49-a6fa-28fecb3c6d21",
         "name": "Michael Thumann",
         "name_info": "http://de.wikipedia.org/wiki/Michael_Thumann",
     }
