@@ -15,7 +15,7 @@ Will return an array with all persons who has at least one `cahoots` relation.
         "name": "The person's name",
         "name_info": "<url>"
     },
-    ...
+    // ...
 ]
 ```
 
@@ -26,9 +26,9 @@ Will return one person dataset (by a given id).
 #### Response
 
 ```json
-    {
-        "id": "<uuid>",
-        "name": "The person's name",
-        "name_info": "<url>"
-    }
+{
+    "id": "<uuid>",
+    "name": "The person's name",
+    "name_info": "<url>"
+}
 ```
