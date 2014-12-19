@@ -2,11 +2,13 @@
 
 ## RESTful API
 
-### `GET /persons`
+### `/persons`
+
+#### `GET /persons`
 
 Will return an array with all persons who has at least one `cahoots` relation.
 
-#### Response
+##### Response
 
 ```json
 [
@@ -14,16 +16,15 @@ Will return an array with all persons who has at least one `cahoots` relation.
         "id": "<uuid>",
         "name": "The person's name",
         "name_info": "<url>"
-    },
-    // ...
+    }
 ]
 ```
 
-### `GET /persons/:id`
+#### `GET /persons/:id`
 
 Will return one person dataset (by a given id).
 
-#### Response
+##### Response
 
 ```json
 {
