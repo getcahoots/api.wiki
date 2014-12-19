@@ -2,7 +2,7 @@
 
 ## RESTful API
 
-### `/persons`
+### Persons
 
 #### `GET /persons`
 
