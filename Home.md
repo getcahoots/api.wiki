@@ -38,6 +38,29 @@ Will return one person dataset (by a given id).
     "name_info": "http://de.wikipedia.org/wiki/Matthias_Na%C3%9F",
 }
 ```
+#### `POST /persons`
+
+Will create a new person entry.
+
+##### Example: Request body
+
+```json
+{
+    "name": "André König",
+    "info": "http://andrekoenig.info"
+}
+```
+
+##### Example: Response body
+
+```json
+{
+    "_id": "8127899a-a987-4a08-975d-273220a95f6c",
+    "_rev": "1-a70ac98f6379aca6e45a602ece8d9c28",
+    "name": "André König",
+    "info": "http://andrekoenig.info"
+}
+```
 
 ### Cahoots
 
