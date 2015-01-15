@@ -15,12 +15,22 @@ Will return an array with all persons who has at least one `cahoots` relation.
     {
         "id": "43a9f7b8-cd19-4a36-a2e0-9a0c021fda15",
         "name": "Matthias Naß",
-        "name_info": "http://de.wikipedia.org/wiki/Matthias_Na%C3%9F",
+        "info": "http://de.wikipedia.org/wiki/Matthias_Na%C3%9F",
+        "cahoots": [
+            {"id": "id-of-the-organization", "src": "proof-of-this-connection"},
+            {"id": "id-of-the-organization", "src": "proof-of-this-connection"}
+        ]
     },
     {
         "id": "b8af43b6-5598-4c49-a6fa-28fecb3c6d21",
         "name": "Michael Thumann",
-        "name_info": "http://de.wikipedia.org/wiki/Michael_Thumann",
+        "info": "http://de.wikipedia.org/wiki/Michael_Thumann",
+        "cahoots": [
+            {"id": "id-of-the-organization", "src": "proof-of-this-connection"},
+            {"id": "id-of-the-organization", "src": "proof-of-this-connection"},
+            {"id": "id-of-the-organization", "src": "proof-of-this-connection"},
+            {"id": "id-of-the-organization", "src": "proof-of-this-connection"}
+        ]
     }
 ]
 ```
@@ -35,7 +45,11 @@ Will return one person dataset (by a given id).
 {
     "id": "43a9f7b8-cd19-4a36-a2e0-9a0c021fda15",
     "name": "Matthias Naß",
-    "name_info": "http://de.wikipedia.org/wiki/Matthias_Na%C3%9F",
+    "info": "http://de.wikipedia.org/wiki/Matthias_Na%C3%9F",
+    "cahoots": [
+        {"id": "id-of-the-organization", "src": "proof-of-this-connection"},
+        {"id": "id-of-the-organization", "src": "proof-of-this-connection"}
+    ]
 }
 ```
 #### `POST /persons`
@@ -55,43 +69,95 @@ Will create a new person entry.
 
 ```json
 {
-    "_id": "8127899a-a987-4a08-975d-273220a95f6c",
-    "_rev": "1-a70ac98f6379aca6e45a602ece8d9c28",
+    "id": "a70ac98f6379aca6e45a602ece8d9c28",
     "name": "André König",
     "info": "http://andrekoenig.info"
 }
 ```
 
-### Cahoots
+### Organizations
 
-#### `GET /cahoots?personId=<id>`
+#### `GET /organizations`
 
-Returns all _cahoots_ by a given `personId` (as an array).
+Returns all _organizations_.
 
 ##### Response example
 
 ```json
 [
     {
-        "name": "Transatlantic Academy",
-        "more_info": "http://de.wikipedia.org/wiki/Transatlantic_Academy",
-        "src": "http://web.archive.org/web/20140503154513/http://www.transatlanticacademy.org/user/78"
+        "name": "Münchner Sicherheitskonferenz",
+        "info": "http://de.wikipedia.org/wiki/M%C3%BCnchner_Sicherheitskonferenz",,
+        "id": "00c17ecf89675b3dc18a8baf04f722377631c0c2"
     },
     {
-        "name": "Institut für Auslandsbeziehungen",
-        "more_info": "http://de.wikipedia.org/wiki/Aspen_Institut",
-        "src": "http://web.archive.org/web/20140503162745/http://www.ifa.de/website/suche.html?tx_indexedsearch[sword]=NA%C3%9F&tx_indexedsearch[sections]=0&tx_indexedsearch[submit_button]=Search&search=Suchen"
+        "name": "Stiftung Pro Justitia",
+        "info": "http://de.wikipedia.org/wiki/Stiftung_Pro_Justitia",
+        "id": "02d9ea1d2e5a25b58c6919785af2544b144e2eb5"
     },
     {
-        "name": "Atlantik-Brücke",
-        "more_info": "http://de.wikipedia.org/wiki/Atlantik-Br%C3%BCcke",
-        "src": "http://www.atlantik-bruecke.org/service/dokumente/jahresbericht-2008-2009.pdf"
-    },
-    {
-        "name": "(Teilnehmer) Bilderberg Konferenz",
-        "more_info": "https://en.wikipedia.org/wiki/Bilderberg_Group",
-        "src": "http://web.archive.org/web/20140825160809/https://www.lobbycontrol.de/2007/05/vor-g8-bilderberg-elitentreffen-in-istanbul/"
+        "name": "Valdai Discussion Club",
+        "info": "http://en.wikipedia.org/wiki/Valdai_International_Discussion_Club",
+        "id": "16025162581bd47bb1b8acab725e42c16f75c840"
     }
 ]
 ```
 
+#### `GET /organizations/:id`
+
+Returns a _organization_ by a given id.
+
+##### Response example
+
+```json
+    {
+        "name": "Valdai Discussion Club",
+        "info": "http://en.wikipedia.org/wiki/Valdai_International_Discussion_Club",
+        "id": "16025162581bd47bb1b8acab725e42c16f75c840"
+    }
+```
+
+#### `GET /organizations?ids=id0,id1`
+
+Returns multiple _organizations_ by id.
+
+##### Response example
+
+`GET /organizations?ids=16025162581bd47bb1b8acab725e42c16f75c840,02d9ea1d2e5a25b58c6919785af2544b144e2eb5`
+
+```json
+[
+    {
+        "name": "Valdai Discussion Club",
+        "info": "http://en.wikipedia.org/wiki/Valdai_International_Discussion_Club",
+        "id": "16025162581bd47bb1b8acab725e42c16f75c840"
+    },
+    {
+        "name": "Stiftung Pro Justitia",
+        "info": "http://de.wikipedia.org/wiki/Stiftung_Pro_Justitia",
+        "id": "02d9ea1d2e5a25b58c6919785af2544b144e2eb5"
+    }
+]
+```
+#### `POST /organizations`
+
+Will create a new organization entry.
+
+##### Example: Request body
+
+```json
+{
+    "name": "Hochschule Bremen",
+    "info": "http://hs-bremen.de"
+}
+```
+
+##### Example: Response body
+
+```json
+{
+    "id": "6dbaddff3b93faca4653b8ed58b47fccb54227ff",
+    "name": "Hochschule Bremen",
+    "info": "http://hs-bremen.de"
+}
+```
