@@ -105,7 +105,7 @@ Returns all _organizations_.
 
 #### `GET /organizations/:id`
 
-Returns a _organization_ by a given id.
+Returns an _organization_ by a given id.
 
 ##### Response example
 
