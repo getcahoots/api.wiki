@@ -6,7 +6,7 @@
 
 #### `GET /persons`
 
-Will return an array with all persons who have at least one `cahoots` relation.
+Will return an array with all persons.
 
 ##### Response example
 
