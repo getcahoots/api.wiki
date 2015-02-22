@@ -17,8 +17,8 @@ Will return an array with all persons.
         "name": "Matthias Naß",
         "info": "http://de.wikipedia.org/wiki/Matthias_Na%C3%9F",
         "cahoots": [
-            {"id": "id-of-the-organization", "src": "proof-of-this-connection"},
-            {"id": "id-of-the-organization", "src": "proof-of-this-connection"}
+            {"organization": "id-of-the-organization", "source": "proof-of-this-connection", "role": "the-role-in-this-organization"},
+            {"organization": "id-of-the-organization", "source": "proof-of-this-connection", "role": "the-role-in-this-organization"}
         ]
     },
     {
