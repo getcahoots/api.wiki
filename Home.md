@@ -15,25 +15,41 @@ Will return an array with all persons.
 ```json
 [
     {
-        "id": "43a9f7b8-cd19-4a36-a2e0-9a0c021fda15",
-        "name": "Matthias Naß",
-        "info": "http://de.wikipedia.org/wiki/Matthias_Na%C3%9F",
+        "name": "Claus Kleber",
+        "info": "http://de.wikipedia.org/wiki/Claus_Kleber",
         "cahoots": [
-            {"organization": "id-of-the-organization", "source": "proof-of-this-connection", "role": "the-role-in-this-organization"},
-            {"organization": "id-of-the-organization", "source": "proof-of-this-connection", "role": "the-role-in-this-organization"}
-        ]
+            {
+                "organization": "6f5d0bdd2bd5b2d158cf60b0d89f51e059e85b05",
+                "source": "https://de.wikipedia.org/wiki/Claus_Kleber#Leben"
+            },
+            {
+                "organization": "d8870d0a214850fa4a3e3442dd7f27fbd7bf5b90",
+                "source": "https://de.wikipedia.org/wiki/Claus_Kleber#Leben"
+            },
+            {
+                "organization": "9813021f500c688e6a91d01dee718bc7ed8953ab",
+                "source": "https://www.securityconference.de/veranstaltungen/munich-security-conference/msc-2010/teilnehmer/",
+                "role": "Teilnehmer"
+            }
+        ],
+        "modified": 1424620211,
+        "created": 1424620211,
+        "id": "03f633535c5980522c92ccd8a6fbe07849458232"
     },
     {
-        "id": "b8af43b6-5598-4c49-a6fa-28fecb3c6d21",
-        "name": "Michael Thumann",
-        "info": "http://de.wikipedia.org/wiki/Michael_Thumann",
+        "name": "Matthias Krupa",
+        "info": "http://web.archive.org/web/20130409015817/http://www.buildingeurope.eu/de/referenten/matthias-krupa.120/",
         "cahoots": [
-            {"organization": "id-of-the-organization", "source": "proof-of-this-connection", "role": "the-role-in-this-organization"},
-            {"organization": "id-of-the-organization", "source": "proof-of-this-connection", "role": "the-role-in-this-organization"},
-            {"organization": "id-of-the-organization", "source": "proof-of-this-connection", "role": "the-role-in-this-organization"},
-            {"organization": "id-of-the-organization", "source": "proof-of-this-connection", "role": "the-role-in-this-organization"}
-        ]
-    }
+            {
+                "organization": "bbfcae626df3755c2f03e5c4d37039e884248e27",
+                "source": "http://web.archive.org/web/20130409015817/http://www.buildingeurope.eu/de/referenten/matthias-krupa.120/"
+            }
+        ],
+        "modified": 1424620211,
+        "created": 1424620211,
+        "id": "05842c3695aa0c9b579338a6d930ed1c70d1c412"
+    },
+    ...
 ]
 ```
 
@@ -44,15 +60,19 @@ Will return one person dataset (by a given id).
 ##### Response example
 
 ```json
-{
-    "id": "43a9f7b8-cd19-4a36-a2e0-9a0c021fda15",
-    "name": "Matthias Naß",
-    "info": "http://de.wikipedia.org/wiki/Matthias_Na%C3%9F",
-    "cahoots": [
-        {"organization": "id-of-the-organization", "source": "proof-of-this-connection", "role": "the-role-in-this-organization"},
-        {"organization": "id-of-the-organization", "source": "proof-of-this-connection", "role": "the-role-in-this-organization"}
-    ]
-}
+    {
+        "name": "Matthias Krupa",
+        "info": "http://web.archive.org/web/20130409015817/http://www.buildingeurope.eu/de/referenten/matthias-krupa.120/",
+        "cahoots": [
+            {
+                "organization": "bbfcae626df3755c2f03e5c4d37039e884248e27",
+                "source": "http://web.archive.org/web/20130409015817/http://www.buildingeurope.eu/de/referenten/matthias-krupa.120/"
+            }
+        ],
+        "modified": 1424620211,
+        "created": 1424620211,
+        "id": "05842c3695aa0c9b579338a6d930ed1c70d1c412"
+    },
 ```
 #### `POST /persons`
 
@@ -63,7 +83,10 @@ Will create a new person entry.
 ```json
 {
     "name": "André König",
-    "info": "http://andrekoenig.info"
+    "info": "http://andrekoenig.info",
+    "cahoots": [
+        {"organization": "58b1a1a19a4365df2fa509092cd6567192306699", "source": "http://cahoots.pw/team", "role": "Software Engineer"}
+    ]
 }
 ```
 
@@ -73,7 +96,10 @@ Will create a new person entry.
 {
     "id": "a70ac98f6379aca6e45a602ece8d9c28",
     "name": "André König",
-    "info": "http://andrekoenig.info"
+    "info": "http://andrekoenig.info",
+    "cahoots": [
+        {"organization": "58b1a1a19a4365df2fa509092cd6567192306699", "source": "http://cahoots.pw/team", "role": "Software Engineer"}
+    ]
 }
 ```
 
@@ -88,20 +114,27 @@ Returns all _organizations_.
 ```json
 [
     {
-        "name": "Münchner Sicherheitskonferenz",
-        "info": "http://de.wikipedia.org/wiki/M%C3%BCnchner_Sicherheitskonferenz",,
-        "id": "00c17ecf89675b3dc18a8baf04f722377631c0c2"
+        "name": "Industriellenvereinigung (IV)",
+        "info": "http://de.wikipedia.org/wiki/Industriellenvereinigung",
+        "modified": 1424615619,
+        "created": 1424615619,
+        "id": "0257e9918a24e15c7b217c6bb9ddd95a1bbaba53"
     },
     {
-        "name": "Stiftung Pro Justitia",
+        "name": "Trilaterale Kommission",
+        "info": "http://de.wikipedia.org/wiki/Trilaterale_Kommission",
+        "modified": 1424615619,
+        "created": 1424615619,
+        "id": "0341875b60fb5f9a5cf0ecfa00cb0a4750a2d54c"
+    },
+    {
+        "name": "European Council on Foreign Relations",
         "info": "http://de.wikipedia.org/wiki/Stiftung_Pro_Justitia",
-        "id": "02d9ea1d2e5a25b58c6919785af2544b144e2eb5"
+        "modified": 1424615619,
+        "created": 1424615619,
+        "id": "05bd4a8b94df122fcd88b49ecc231337e864c91b"
     },
-    {
-        "name": "Valdai Discussion Club",
-        "info": "http://en.wikipedia.org/wiki/Valdai_International_Discussion_Club",
-        "id": "16025162581bd47bb1b8acab725e42c16f75c840"
-    }
+    ...
 ]
 ```
 
@@ -149,8 +182,8 @@ Will create a new organization entry.
 
 ```json
 {
-    "name": "Hochschule Bremen",
-    "info": "http://hs-bremen.de"
+    "name": "Cahoots",
+    "info": "http://cahoots.pw"
 }
 ```
 
@@ -158,8 +191,8 @@ Will create a new organization entry.
 
 ```json
 {
-    "id": "6dbaddff3b93faca4653b8ed58b47fccb54227ff",
-    "name": "Hochschule Bremen",
-    "info": "http://hs-bremen.de"
+    "id": "58b1a1a19a4365df2fa509092cd6567192306699",
+    "name": "Cahoots",
+    "info": "http://cahoots.pw"
 }
 ```
