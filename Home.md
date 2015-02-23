@@ -111,7 +111,7 @@ Returns all _organizations_.
 
 ##### Response example
 
-```json
+```cjson
 [
     {
         "name": "Industriellenvereinigung (IV)",
