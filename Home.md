@@ -12,7 +12,7 @@ Will return an array with all persons.
 
 ##### Response example
 
-```cjson
+```json
 [
     {
         "name": "Claus Kleber",
@@ -48,8 +48,7 @@ Will return an array with all persons.
         "modified": 1424620211,
         "created": 1424620211,
         "id": "05842c3695aa0c9b579338a6d930ed1c70d1c412"
-    },
-    // ...
+    }
 ]
 ```
 
@@ -111,7 +110,7 @@ Returns all _organizations_.
 
 ##### Response example
 
-```cjson
+```json
 [
     {
         "name": "Industriellenvereinigung (IV)",
@@ -133,8 +132,7 @@ Returns all _organizations_.
         "modified": 1424615619,
         "created": 1424615619,
         "id": "05bd4a8b94df122fcd88b49ecc231337e864c91b"
-    },
-    // ...
+    }
 ]
 ```
 
