@@ -12,7 +12,7 @@ Will return an array with all persons.
 
 ##### Response example
 
-```json
+```cjson
 [
     {
         "name": "Claus Kleber",
