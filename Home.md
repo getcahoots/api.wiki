@@ -2,6 +2,8 @@
 
 ## RESTful API
 
+Endpoint: `https://api.cahoots.pw/v1`
+
 ### Persons
 
 #### `GET /persons`
