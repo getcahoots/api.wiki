@@ -49,7 +49,7 @@ Will return an array with all persons.
         "created": 1424620211,
         "id": "05842c3695aa0c9b579338a6d930ed1c70d1c412"
     },
-    ...
+    // ...
 ]
 ```
 
@@ -72,7 +72,7 @@ Will return one person dataset (by a given id).
         "modified": 1424620211,
         "created": 1424620211,
         "id": "05842c3695aa0c9b579338a6d930ed1c70d1c412"
-    },
+    }
 ```
 #### `POST /persons`
 
@@ -134,7 +134,7 @@ Returns all _organizations_.
         "created": 1424615619,
         "id": "05bd4a8b94df122fcd88b49ecc231337e864c91b"
     },
-    ...
+    // ...
 ]
 ```
 
