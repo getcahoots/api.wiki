@@ -60,19 +60,19 @@ Will return one person dataset (by a given id).
 ##### Response example
 
 ```json
-    {
-        "name": "Matthias Krupa",
-        "info": "http://web.archive.org/web/20130409015817/http://www.buildingeurope.eu/de/referenten/matthias-krupa.120/",
-        "cahoots": [
-            {
-                "organization": "bbfcae626df3755c2f03e5c4d37039e884248e27",
-                "source": "http://web.archive.org/web/20130409015817/http://www.buildingeurope.eu/de/referenten/matthias-krupa.120/"
-            }
-        ],
-        "modified": 1424620211,
-        "created": 1424620211,
-        "id": "05842c3695aa0c9b579338a6d930ed1c70d1c412"
-    }
+{
+    "name": "Matthias Krupa",
+    "info": "http://web.archive.org/web/20130409015817/http://www.buildingeurope.eu/de/referenten/matthias-krupa.120/",
+    "cahoots": [
+        {
+            "organization": "bbfcae626df3755c2f03e5c4d37039e884248e27",
+            "source": "http://web.archive.org/web/20130409015817/http://www.buildingeurope.eu/de/referenten/matthias-krupa.120/"
+        }
+    ],
+    "modified": 1424620211,
+    "created": 1424620211,
+    "id": "05842c3695aa0c9b579338a6d930ed1c70d1c412"
+}
 ```
 #### `POST /persons`
 
@@ -145,11 +145,11 @@ Returns an _organization_ by a given id.
 ##### Response example
 
 ```json
-    {
-        "name": "Valdai Discussion Club",
-        "info": "http://en.wikipedia.org/wiki/Valdai_International_Discussion_Club",
-        "id": "16025162581bd47bb1b8acab725e42c16f75c840"
-    }
+{
+    "name": "Valdai Discussion Club",
+    "info": "http://en.wikipedia.org/wiki/Valdai_International_Discussion_Club",
+    "id": "16025162581bd47bb1b8acab725e42c16f75c840"
+}
 ```
 
 #### `GET /organizations?ids=id0,id1`
